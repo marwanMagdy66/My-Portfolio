@@ -10,7 +10,7 @@ const links = [
   { label: 'GitHub', value: 'marwanMagdy66', href: profile.github },
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
   { label: 'Phone', value: profile.phone, href: profile.phoneHref },
-  { label: 'CV', value: 'Open the PDF', href: profile.cv },
+  { label: 'CV', value: 'Download PDF', href: profile.cv, download: true },
 ]
 
 const fields: Record<keyof ProjectRequest, { label: string; placeholder: string }> = {
@@ -51,9 +51,9 @@ export default function Contact({ onReplayIntro }: { onReplayIntro: () => void }
           <button className={styles.send}>Write the email</button>
         </form>
         <ul className={styles.links}>
-          {links.map(({ label, value, href }) => (
+          {links.map(({ label, value, href, download }) => (
             <li key={label}>
-              <a href={href} {...(!/^(mailto|tel):/.test(href) && { target: '_blank', rel: 'noreferrer' })}>
+              <a href={href} download={download} {...(!download && !/^(mailto|tel):/.test(href) && { target: '_blank', rel: 'noreferrer' })}>
                 <span>{label}</span>
                 <span>{value}</span>
               </a>

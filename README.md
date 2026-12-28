@@ -22,5 +22,5 @@ src/
   styles/      Design tokens and global styles
   assets/      Portrait and background images
 scripts/       Generator for the contour-map background
-public/        Favicon. Put your CV here as Marwan-Magdy-CV.pdf (not stored in git)
+public/        Favicon and the CV that the site links to
 ```
