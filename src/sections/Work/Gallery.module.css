@@ -1,0 +1,31 @@
+.gallery { height: 100%; display: flex; flex-direction: column; gap: 0.8rem; }
+
+.frame { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: #fff; cursor: zoom-in; text-align: left; }
+.bar { flex: none; display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #e9e7f0; }
+.bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+.bar i:nth-of-type(2) { background: #febc2e; }
+.bar i:nth-of-type(3) { background: #28c840; }
+.bar span { margin-left: 8px; padding: 2px 12px; border-radius: 6px; background: #fff; color: #4d4960; font-size: 0.75rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.screen { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; scale: 1.04; transition: opacity 0.5s, scale 0.9s var(--ease); }
+.screen img[data-on='true'] { opacity: 1; scale: 1; }
+
+.thumbs { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+.thumbs button { display: block; width: 100%; text-align: left; }
+.thumbs img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 8px; opacity: 0.6; outline: 2px solid transparent; outline-offset: 2px; transition: opacity 0.3s, outline-color 0.3s; }
+.thumbs button:hover img { opacity: 1; }
+.thumbs button[aria-pressed='true'] img { opacity: 1; outline-color: var(--card-fg); }
+.thumbs span { display: block; margin-top: 0.45rem; font-size: 0.8125rem; font-weight: 550; line-height: 1.25; }
+
+.viewer { width: min(94vw, 142svh); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; color: #fff; }
+.viewer::backdrop { background: rgb(10 6 28 / 0.86); }
+.viewer img { width: 100%; height: auto; border-radius: 12px; }
+.viewer figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; font-weight: 550; }
+.viewer figcaption span { flex: 1; text-align: center; }
+.viewer figcaption button { min-height: 44px; padding: 0 1.1rem; border-radius: 99px; background: rgb(255 255 255 / 0.16); font-size: 0.9375rem; }
+.viewer figcaption button:hover { background: var(--violet); }
+@media (max-width: 860px) {
+  .screen { flex: none; aspect-ratio: 16 / 10; }
+  .thumbs span { font-size: 0.75rem; }
+  .viewer figcaption span { order: -1; flex-basis: 100%; }
+}

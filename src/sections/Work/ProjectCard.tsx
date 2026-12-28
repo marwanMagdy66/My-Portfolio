@@ -3,13 +3,10 @@ import Button from '@/components/ui/Button'
 import type { Project, ProjectId } from '@/data/projects'
 import ApiDemo from './demos/ApiDemo'
 import ChatDemo from './demos/ChatDemo'
-import CoursesDemo from './demos/CoursesDemo'
-import TryOnDemo from './demos/TryOnDemo'
+import Gallery from './Gallery'
 import styles from './ProjectCard.module.css'
 
-const demos: Record<ProjectId, ComponentType> = {
-  eprova: TryOnDemo,
-  lms: CoursesDemo,
+const demos: Partial<Record<ProjectId, ComponentType>> = {
   ecommerce: ApiDemo,
   chat: ChatDemo,
 }
@@ -45,7 +42,11 @@ export default function ProjectCard({ project, index, depth }: Props) {
           </div>
         </div>
         <div className={styles.demo}>
-          <Demo />
+          {project.shots ? (
+            <Gallery shots={project.shots} address={new URL(project.live ?? project.code).host} />
+          ) : (
+            Demo && <Demo />
+          )}
         </div>
       </div>
     </article>

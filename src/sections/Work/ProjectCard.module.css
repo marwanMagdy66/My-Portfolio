@@ -14,6 +14,7 @@
 .stack { margin-top: 0.75rem; color: var(--card-muted); font-size: var(--text-sm); }
 .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
 .demo { min-height: 0; border-radius: 16px; overflow: hidden; }
+.demo:has([data-gallery]) { overflow: visible; }
 
 /* Not enough room to pin a whole card: let the cards simply follow each other. */
 @media (max-width: 860px), (max-height: 620px) {
@@ -25,4 +26,5 @@
   .surface { grid-template: none / minmax(0, 1fr); }
   .surface header { flex-direction: column; gap: 0.4rem; }
   .demo { height: 400px; }
+  .demo:has([data-gallery]) { height: auto; }
 }

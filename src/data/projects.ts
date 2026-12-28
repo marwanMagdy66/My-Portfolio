@@ -1,3 +1,17 @@
+import eprovaCategories from '@/assets/images/projects/eprova-categories.webp'
+import eprovaHome from '@/assets/images/projects/eprova-home.webp'
+import eprovaOutfits from '@/assets/images/projects/eprova-outfits.webp'
+import eprovaStyle from '@/assets/images/projects/eprova-style.webp'
+import lmsCatalog from '@/assets/images/projects/lms-catalog.webp'
+import lmsCourse from '@/assets/images/projects/lms-course.webp'
+import lmsHome from '@/assets/images/projects/lms-home.webp'
+import lmsTopics from '@/assets/images/projects/lms-topics.webp'
+
+export interface Shot {
+  src: string
+  label: string
+}
+
 export type ProjectId = 'eprova' | 'lms' | 'ecommerce' | 'chat'
 
 export interface Project {
@@ -8,6 +22,8 @@ export interface Project {
   stack: string[]
   live?: string
   code: string
+  /** Screenshots of the live site. Projects without a front end get an interactive demo instead. */
+  shots?: Shot[]
   /** Page tint behind the card, card colour, card text and muted text. */
   colors: { page: string; card: string; text: string; muted: string }
 }
@@ -22,6 +38,12 @@ export const projects: Project[] = [
     stack: ['Node.js', 'Express.js', 'MongoDB', 'React.js', 'Cloudinary', 'Stripe', 'JWT', 'Multer', 'Nodemailer', 'Flask'],
     live: 'https://e-prova-ten.vercel.app/e-prova/home',
     code: 'https://github.com/marwanMagdy66/E-Prova',
+    shots: [
+      { src: eprovaHome, label: 'Storefront' },
+      { src: eprovaCategories, label: 'Categories' },
+      { src: eprovaStyle, label: 'AI style ideas' },
+      { src: eprovaOutfits, label: 'Shop outfits' },
+    ],
     colors: { page: '#d6ccf7', card: '#1c1553', text: '#f3f0ff', muted: '#b9afe6' },
   },
   {
@@ -33,6 +55,12 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Prisma ORM', 'Cloudinary', 'Paymob', 'JWT', 'Argon2', 'Supabase'],
     live: 'https://lms-frontend-flame-nu.vercel.app/',
     code: 'https://github.com/marwanMagdy66/LMS-SYSTEM',
+    shots: [
+      { src: lmsHome, label: 'Home' },
+      { src: lmsTopics, label: 'Topics' },
+      { src: lmsCatalog, label: 'Course catalog' },
+      { src: lmsCourse, label: 'Course page' },
+    ],
     colors: { page: '#cfe9f6', card: '#bbe2f5', text: '#0b2733', muted: '#3d6172' },
   },
   {
