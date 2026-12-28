@@ -1,0 +1,5 @@
+.work { position: relative; z-index: 2; }
+.banner { height: 240vh; background: var(--night); }
+.bannerPin { background: var(--night); position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+.word { display: inline-block; color: #fff; font-size: min(62svh, 52vw); font-weight: 850; line-height: 1; letter-spacing: -0.06em; white-space: nowrap; will-change: transform; }
+.deck { position: relative; padding: calc(var(--nav-h) + 16px) clamp(0.75rem, 9.4vw, 11rem) 12vh; transition: background-color 0.7s; }

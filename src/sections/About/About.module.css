@@ -1,0 +1,12 @@
+.about { --wave: clamp(40px, 6vw, 90px); position: relative; z-index: 2; height: 260vh; margin-top: var(--wave); background: var(--night); color: var(--mist); }
+.wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: var(--wave); fill: var(--night); }
+.pin { background: var(--night); position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: clamp(2rem, 6vh, 4rem); padding: var(--nav-h) var(--gutter) 2rem; }
+.statement { position: relative; max-width: 21em; font-size: clamp(1.6rem, min(3.75vw, 6.4vh), 3.75rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.035em; }
+.statement span { color: #544a80; transition: color 0.35s; }
+.statement span[data-lit='true'] { color: #fff; }
+.stats { position: relative; display: flex; flex-wrap: wrap; gap: 1.5rem clamp(2rem, 7vw, 7rem); opacity: 0; translate: 0 16px; transition: opacity 0.6s, translate 0.6s var(--ease); }
+.stats[data-visible='true'] { opacity: 1; translate: 0 0; }
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats dd { font-size: clamp(1.75rem, 3.6vw, 3.4rem); font-weight: 750; letter-spacing: -0.05em; line-height: 1.1; }
+.stats dt { color: #a79cd0; font-size: var(--text-sm); }
+@media (max-width: 760px) { .stats { gap: 0.9rem; flex-direction: column; } }

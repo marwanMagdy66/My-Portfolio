@@ -1,0 +1,40 @@
+.header { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: center; padding: 14px clamp(0.75rem, 2vw, 2rem) 0; pointer-events: none; }
+.nav {
+  --nav-fg: var(--ink); --nav-bg: rgb(255 255 255 / 0.94); --menu-bg: #fff; --btn-bg: var(--ink); --btn-fg: #fff;
+  pointer-events: auto; position: relative; width: 100%; max-width: 1800px; height: 56px; padding: 0 0.4rem 0 1rem;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  border-radius: 18px; color: var(--nav-fg);
+  transition: max-width 0.7s var(--ease), background-color 0.35s, color 0.35s;
+}
+.nav[data-tone-now='dark'] { --nav-fg: var(--mist); --nav-bg: rgb(28 18 74 / 0.94); --menu-bg: #1c124a; --btn-bg: #fff; --btn-fg: var(--ink); }
+.nav[data-scrolled='true'] { max-width: 1060px; background: var(--nav-bg); }
+
+.brand { display: flex; align-items: center; gap: 0.9rem; font-size: 0.9375rem; font-weight: 600; justify-self: start; white-space: nowrap; }
+.links { position: relative; }
+.links ul { display: flex; gap: 0.15rem; }
+.links a { position: relative; display: block; padding: 0.45rem 0.95rem; border-radius: 99px; font-size: 0.9375rem; font-weight: 550; transition: color 0.3s; }
+.links a[aria-current] { color: #fff; }
+.pill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--violet); opacity: 0; transition: transform 0.55s var(--ease), width 0.55s var(--ease), opacity 0.3s; }
+.pill[data-visible='true'] { opacity: 1; }
+
+.actions { display: flex; align-items: center; gap: 0.6rem; justify-self: end; }
+.cta { min-height: 42px; padding: 0 1.25rem; }
+.menu { display: none; width: 44px; height: 44px; place-items: center; }
+
+@media (max-width: 860px) {
+  .nav { grid-template-columns: 1fr auto; padding-right: 0.3rem; }
+  .menu { display: grid; }
+  .cta { padding: 0 1rem; font-size: 0.875rem; }
+  .actions { gap: 0.1rem; }
+  .pill { display: none; }
+  .links {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: 0.6rem;
+    border-radius: 18px; background: var(--menu-bg); visibility: hidden; opacity: 0; translate: 0 -8px;
+    transition: opacity 0.25s, translate 0.25s, visibility 0.25s;
+  }
+  .links[data-open='true'] { visibility: visible; opacity: 1; translate: 0 0; }
+  .links ul { flex-direction: column; }
+  .links a { padding: 0.75rem 1rem; font-size: 1.0625rem; }
+  .links a[aria-current] { background: var(--violet); }
+}
+@media (max-width: 460px) { .brand span { display: none; } }

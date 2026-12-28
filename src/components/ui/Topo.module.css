@@ -1,0 +1,9 @@
+.topo { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.topo::before, .topo::after { content: ''; position: absolute; inset: 0; }
+.topo::before { background: url('@/assets/images/relief.webp') 0 0 / 1600px 1000px; mix-blend-mode: soft-light; opacity: 0.55; }
+.topo::after { background: 0 0 / 1600px 1000px; }
+.ink::after { background-image: url('@/assets/images/topo-ink.svg'); }
+.violet::after { background-image: url('@/assets/images/topo-violet.svg'); }
+.violet::before { opacity: 0.35; }
+.theme::after { background-image: url('@/assets/images/topo-ink.svg'); }
+:global([data-theme='dark']) .theme::after { background-image: url('@/assets/images/topo-violet.svg'); }

@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Source material, kept on this computer only
+/demo/
+/my pic and cv/
+/public/Marwan-Magdy-CV.pdf
+/.claude/

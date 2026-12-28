@@ -1,0 +1,12 @@
+.box { display: block; position: relative; }
+.inner {
+  display: inline-block; white-space: nowrap; font-size: 15vw;
+  font-weight: 850; line-height: 1; letter-spacing: -0.06em; padding-right: 0.05em;
+}
+.word { display: inline-block; }
+.word + .word { margin-left: 0.2em; }
+.letter { display: inline-block; }
+@media (max-width: 760px) {
+  .word { display: table; line-height: 0.88; }
+  .word + .word { margin-left: 0; }
+}

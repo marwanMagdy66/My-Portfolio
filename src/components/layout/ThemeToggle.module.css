@@ -1,0 +1,5 @@
+.toggle { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+.toggle svg { transition: rotate 0.7s var(--ease); }
+.toggle circle { transition: fill 0.4s; }
+.toggle[data-theme-now='dark'] svg { rotate: 135deg; }
+.toggle[data-theme-now='dark'] circle { fill: currentColor; }

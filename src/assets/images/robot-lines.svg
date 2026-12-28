@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1425" viewBox="0 0 1200 950">
+  <!-- Hand-drawn cracks and the lit eye, laid over the engraved face. Lines up with portrait.webp -->
+  <defs>
+    <radialGradient id="g"><stop offset="0" stop-color="#29c4ff" stop-opacity=".95"/><stop offset=".55" stop-color="#1590d8" stop-opacity=".6"/><stop offset="1" stop-color="#1590d8" stop-opacity="0"/></radialGradient>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+  </defs>
+  <g transform="translate(300 0) scale(.5)">
+    <ellipse cx="258" cy="492" rx="104" ry="72" fill="url(#g)"/>
+    <path d="M206 520Q240 482 280 486Q312 492 326 512Q296 502 268 526Q236 530 206 520Z" fill="#35d3ff"/>
+    <circle cx="264" cy="507" r="20" fill="#c9f8ff"/><circle cx="264" cy="507" r="8" fill="#083a5e"/>
+    <g filter="url(#rough)" fill="none" stroke="#0c0e1a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M212 236L236 292L214 330L240 372L196 420L176 470L190 540L172 592L204 650L190 720L222 770L206 830L250 900"/>
+      <path d="M214 330L176 344M204 650L252 640L276 662L330 652L352 616"/>
+      <path d="M186 590L232 582L262 604L318 598L348 640L300 664L256 688L214 676Z"/>
+      <path d="M348 640L392 700L436 742L420 800L452 850L430 920"/>
+      <path d="M392 700L452 654L500 600L560 588L604 520L588 440L540 410L470 424L440 480L464 552L500 600"/>
+      <path d="M396 252L436 234L446 276L424 306L392 296Z"/>
+      <path d="M344 284L358 278L362 296L346 300Z"/>
+      <path d="M500 600L556 668L600 700L640 780M600 700L668 672"/>
+      <path d="M560 250L536 300L572 344L620 350"/>
+      <path d="M270 800L320 838L310 880L356 910"/>
+    </g>
+    <g fill="#0c0e1a"><circle cx="596" cy="590" r="5"/><circle cx="618" cy="612" r="3.5"/><circle cx="238" cy="424" r="6"/><circle cx="532" cy="806" r="7"/></g>
+    <g stroke="#7fd4ff" stroke-width="3" opacity=".8">
+      <path d="M240 250H420M240 316H420M470 334H590M390 418H560M176 556H420M470 556H620M240 610H440M240 628H440M176 772H270M176 792H270M260 910H360M260 930H350"/>
+    </g>
+  </g>
+</svg>

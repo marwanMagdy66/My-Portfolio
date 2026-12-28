@@ -1,0 +1,28 @@
+.card { position: sticky; top: calc(var(--nav-h) + 6px + var(--index) * 10px); }
+.card + .card { margin-top: 34vh; }
+.surface {
+  height: calc(100svh - var(--nav-h) - 60px); max-height: 800px;
+  display: grid; grid-template: auto 1fr / minmax(0, 0.8fr) minmax(0, 1.1fr); gap: clamp(1rem, 2.5vh, 2rem) clamp(1.5rem, 4vw, 4.5rem);
+  padding: clamp(1.25rem, 2.7vw, 2.75rem); border-radius: 22px;
+  background: var(--card-bg); color: var(--card-fg); box-shadow: 0 18px 50px rgb(20 10 50 / 0.22);
+  transform-origin: top; scale: calc(1 - var(--depth) * 0.028); transition: scale 0.6s var(--ease);
+}
+.surface header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.surface h3 { font-size: clamp(2.25rem, 5.4vw, 5rem); letter-spacing: -0.055em; }
+.surface header p { color: var(--card-muted); }
+.copy { align-self: center; max-width: 27rem; font-weight: 500; }
+.stack { margin-top: 0.75rem; color: var(--card-muted); font-size: var(--text-sm); }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+.demo { min-height: 0; border-radius: 16px; overflow: hidden; }
+
+/* Not enough room to pin a whole card: let the cards simply follow each other. */
+@media (max-width: 860px), (max-height: 620px) {
+  .card { position: relative; top: 0; }
+  .card + .card { margin-top: 1.25rem; }
+  .surface { height: auto; max-height: none; scale: 1; }
+}
+@media (max-width: 860px) {
+  .surface { grid-template: none / minmax(0, 1fr); }
+  .surface header { flex-direction: column; gap: 0.4rem; }
+  .demo { height: 400px; }
+}

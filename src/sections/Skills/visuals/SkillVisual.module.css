@@ -1,0 +1,43 @@
+/* Sized in cqw so every drawing scales with its card. */
+.code { height: 100%; padding: 9cqw 8cqw; font: 500 4.1cqw/1.75 ui-monospace, 'Cascadia Code', Consolas, monospace; }
+.code i { font-style: normal; color: #c2571a; }
+.code b { font-weight: 500; color: #1d8a4e; }
+
+.ui { height: 100%; display: grid; grid-template-columns: 24% 1fr; font-size: 4.4cqw; }
+.side { background: var(--sheet-soft); padding: 7cqw 4cqw; display: grid; align-content: start; gap: 4cqw; }
+.side span { height: 5cqw; border-radius: 1.4cqw; background: var(--sheet-bg); }
+.side span[data-on='true'] { background: var(--sheet-strong); }
+.main { padding: 6cqw; display: flex; flex-direction: column; gap: 4cqw; }
+.tiles { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; }
+.tiles span { border-radius: 2cqw; background: var(--sheet-accent); }
+.tiles span[data-on='true'] { background: var(--sheet-strong); }
+
+.schema { height: 100%; padding: 9cqw 5cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; align-items: start; font-size: 3.5cqw; }
+.schema > :nth-child(2) { margin-top: 9cqw; }
+.schema > :nth-child(3) { margin-top: 18cqw; }
+.table { border-radius: 2cqw; overflow: hidden; background: var(--sheet-soft); }
+.table strong { display: block; padding: 1.6cqw 2.6cqw; background: var(--sheet-strong); color: #fff; }
+.table span { display: block; padding: 1.4cqw 2.6cqw; }
+
+.access { height: 100%; padding: 7cqw; display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 2.2cqw; align-items: center; font-size: 3.6cqw; }
+.access strong { grid-column: 1 / -1; font-size: 4.4cqw; }
+.head { font-size: 3cqw; }
+.cell { height: 6.5cqw; border-radius: 1.6cqw; background: var(--sheet-soft); }
+.cell[data-on='true'] { background: var(--sheet-strong); }
+
+.hub { position: relative; height: 100%; font-size: 3.8cqw; font-weight: 600; }
+.hub svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--sheet-accent); stroke-width: 3; }
+.hub b, .hub span { position: absolute; translate: -50% -50%; white-space: nowrap; }
+.hub b { left: 50%; top: 50%; padding: 5cqw 6cqw; border-radius: 3cqw; background: var(--sheet-strong); color: #fff; font-size: 5.4cqw; }
+.hub span { padding: 2.2cqw 3.6cqw; border-radius: 2cqw; background: var(--sheet-soft); }
+.hub span:nth-of-type(1) { left: 20%; top: 22%; }
+.hub span:nth-of-type(2) { left: 80%; top: 22%; }
+.hub span:nth-of-type(3) { left: 20%; top: 78%; }
+.hub span:nth-of-type(4) { left: 80%; top: 78%; }
+
+.tree, .tree svg { width: 100%; height: 100%; }
+.tree path { stroke: var(--sheet-accent); stroke-width: 3; }
+.tree circle { fill: var(--sheet-soft); }
+.tree text { text-anchor: middle; font-size: 14px; font-weight: 700; fill: currentColor; }
+.tree g[data-on='true'] circle { fill: var(--sheet-strong); }
+.tree g[data-on='true'] text { fill: #fff; }

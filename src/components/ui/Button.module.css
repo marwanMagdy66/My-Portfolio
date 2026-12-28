@@ -1,0 +1,10 @@
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px; padding: 0 1.4rem; border-radius: 99px;
+  font-size: 0.9375rem; font-weight: 600; white-space: nowrap;
+  transition: transform 0.3s var(--ease), background-color 0.3s, color 0.3s;
+}
+.button:active { transform: scale(0.96); }
+.solid { background: var(--btn-bg, var(--fg)); color: var(--btn-fg, var(--bg)); }
+.ghost { box-shadow: inset 0 0 0 1.5px currentColor; }
+@media (hover: hover) { .button:hover { background: var(--violet); color: #fff; } }
